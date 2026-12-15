@@ -1,4 +1,10 @@
-﻿// ---------- Data ----------
+﻿// Always open at the top (home) on load or refresh, even if the address has #section in it
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+window.scrollTo(0, 0);
+addEventListener('load', () => window.scrollTo(0, 0));
+
+// ---------- Data ----------
 // Work grid: client (bold), type of video (right), one line on the work.
 // AI marquee above shows only the type of video, no client names.
 // v: true = vertical 9:16. "result": add a real result when you have one, it replaces the note.

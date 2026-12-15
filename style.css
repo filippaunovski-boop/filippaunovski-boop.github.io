@@ -620,3 +620,6 @@ h2{max-width:none}
 footer p{max-width:70ch;line-height:1.6}
 .foot-name{color:var(--yellow);font-weight:650;margin-right:6px}
 
+
+@media (max-width:640px){h2 .dim{display:inline}h2{text-wrap:pretty}}
+

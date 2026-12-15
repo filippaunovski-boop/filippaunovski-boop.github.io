@@ -1,385 +1,242 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>It's Me Filip – B2B Video Portfolio</title>
-
-<!-- Favicon & Social Thumbnail -->
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<meta property="og:image" content="logo.svg">
-<meta name="twitter:image" content="logo.svg">
-<meta name="description" content="B2B SaaS & Corporate Videos that explain products and drive results. Explainer videos, product demos, onboarding & sales visuals for tech and corporate teams.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filip Paunovski | Video for SaaS teams</title>
+<meta name="description" content="Video editor and motion designer for SaaS and tech teams. Launch videos, product ads, AI UGC ads and AI brand films. 400+ projects delivered.">
 <link rel="canonical" href="https://www.itsmefilip.com/">
-
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
-
-<!-- PWA Theme -->
-<meta name="theme-color" content="#000000">
-<link rel="manifest" href="manifest.json">
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:Montserrat,Arial,sans-serif;background:#000;color:#fff;overflow-x:hidden;position:relative;scroll-behavior:smooth;}
-
-/* LOGO INTRO */
-.logo-overlay{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;}
-.logo-overlay img{width:360px;animation:intro 2s ease forwards;}
-@keyframes intro{0%{opacity:0; transform:scale(3);}50%{opacity:1; transform:scale(1);}100%{opacity:0; transform:scale(1);}}
-
-/* HERO */
-.hero{position:relative;height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:20px 0;opacity:0;transition:opacity .8s ease;z-index:2;}
-#background1{opacity:1;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;transition:opacity 1.5s ease;}
-#background2{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:-3;pointer-events:none;transition:opacity 2s ease;}
-.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:-1;}
-.hero-logo{margin-top:20px;width:160px;flex-shrink:0;}
-.hero-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;max-width:90%;}
-.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.2;text-align:center;word-break:break-word;max-width:960px;}
-.hero h1 span{display:inline;}
-.hero p{font-size:calc(clamp(18px,2.5vw,20px)*0.97);line-height:1.4;text-align:center;margin-top:8px;}
-.logo-strip{width:100%;max-width:720px;overflow:hidden;margin:24px 0;}
-.logo-track{display:flex;gap:40px;animation:logos 30s linear infinite;}
-.logo-track img{width:90px;opacity:.85;}
-@keyframes logos{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
-.testimonial{min-height:90px;opacity:0;transition:opacity 1s ease;text-align:center;}
-.testimonial p{font-size:16px;line-height:1.6;}
-.testimonial strong{display:block;margin-top:4px;font-weight:800;}
-.hero-badges{display:flex;justify-content:center;gap:20px;margin-top:20px;}
-.hero-badges img{width:90px;}
-.cta{display:flex;flex-direction:column;align-items:center;margin-bottom:20px;}
-.cta button{padding:10px 28px;border:none;border-radius:30px;background:#ffd633;color:#000;font-weight:600;cursor:pointer;white-space:nowrap;}
-.arrow{font-size:32px;animation:bounce 2s infinite;}
-@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(10px);}}
-
-/* MAIN CONTENT */
-.main-content{padding-top:40px;position:relative;z-index:2;}
-.showreel-title,.category-title{text-align:center;font-size:44px;margin-bottom:30px;opacity:0;transform:translateY(30px);transition:.6s ease;}
-.showreel-title span.light,.category-title span.light{font-weight:300;}
-.showreel-title span.bold,.category-title span.bold{font-weight:800;}
-.main-video{width:90%;max-width:1440px;aspect-ratio:16/9;margin:0 auto 60px auto;border-radius:10px;overflow:hidden;opacity:0;transition:opacity 1s ease;box-shadow:0 0 25px rgba(255,255,255,0.9),0 0 55px rgba(255,255,255,0.5),0 0 100px rgba(255,255,255,0.2);animation:pulseGlow 2s infinite ease-in-out;}
-@keyframes pulseGlow{0%{box-shadow:0 0 25px rgba(255,255,255,0.9);}50%{box-shadow:0 0 45px rgba(255,255,255,1);}100%{box-shadow:0 0 25px rgba(255,255,255,0.9);}}
-.main-video img.thumb-cover{width:100%;height:100%;object-fit:cover;display:block;}
-.main-video iframe{width:100%;height:100%;border:none;display:none;}
-.grid{width:75%;max-width:1100px;margin:20px auto 60px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
-.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;opacity:0;transform:translateY(20px);transition:.6s ease,box-shadow .3s ease,transform .3s ease;box-shadow:0 0 16px rgba(255,255,255,0.2),0 0 30px rgba(255,255,255,0.15);cursor:pointer;}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block;}
-.thumb iframe{width:100%;height:100%;border:none;display:none;}
-.grid .category-title{text-align:center;}
-
-/* BIG SCREEN VIDEO */
-.big-video-overlay{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:10000;transition:opacity 0.4s ease;}
-.big-video-overlay.show{display:flex;opacity:1;}
-.big-video-overlay iframe{width:80%;max-width:1360px;height:80%;border:none;}
-.big-video-overlay .close-btn{position:absolute;top:20px;right:20px;font-size:32px;color:#fff;cursor:pointer;font-weight:bold;}
-
-/* CONTACT FORM */
-.contact-form{width:90%;max-width:480px;margin:30px auto 20px auto;display:flex;flex-direction:column;gap:14px;}
-.contact-form input,.contact-form textarea{padding:12px 16px;border-radius:6px;border:none;font-size:16px;resize:none;}
-.contact-form button{padding:12px 24px;border:none;border-radius:6px;background:#fff;color:#000;font-weight:600;cursor:pointer;}
-.bottom-contact{ text-align:center;margin:40px auto;font-size:20px; }
-.bottom-contact .line2{font-size:22px;font-weight:600;}
-.bottom-logo{width:260px;display:block;margin:20px auto 80px auto;}
-
-/* MOBILE OPTIMIZATION */
-@media screen and (max-width:768px){
-  .hero h1{font-size:clamp(26px,5vw,36px);}
-  .hero p{font-size:calc(clamp(14px,3vw,18px)*0.97);}
-  .showreel-title{font-size:36px;margin-bottom:20px;}
-  .grid{width:90%;grid-template-columns:1fr;gap:16px;}
-  .thumb{box-shadow:0 0 12px rgba(255,255,255,0.15),0 0 22px rgba(255,255,255,0.1);}
-}
-@media screen and (max-width:480px){
-  .hero{height:auto;min-height:100vh;padding-top:40px;padding-bottom:40px;}
-  .hero h1{font-size:clamp(20px,5vw,28px);}
-  .hero p{font-size:calc(clamp(14px,4vw,16px)*0.97);}
-  .thumb{box-shadow:0 0 8px rgba(255,255,255,0.1),0 0 16px rgba(255,255,255,0.05);}
-  .main-video{box-shadow:0 0 16px rgba(255,255,255,0.6),0 0 35px rgba(255,255,255,0.4),0 0 60px rgba(255,255,255,0.2);}
-}
-</style>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta property="og:title" content="Filip Paunovski | Video for SaaS teams">
+<meta property="og:description" content="Launch videos, product ads and AI brand films for tech teams.">
+<meta property="og:image" content="https://www.itsmefilip.com/media/futuri-saas.jpg">
+<meta name="theme-color" content="#060607">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body onload="window.scrollTo(0,0)">
+<body>
 
-<div class="logo-overlay"><img src="logo.svg"></div>
+<div class="bg" aria-hidden="true"><div class="grid-lines"></div><div class="beam"></div></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-<section class="hero" id="heroSection">
-<video id="background1" src="background1.mp4" autoplay muted loop playsinline preload="auto"></video>
-<video id="background2" src="background2.mp4" autoplay muted loop playsinline preload="auto"></video>
+<header class="top">
+  <a href="#" class="brand" aria-label="Filip, back to top"><img src="logo.svg" alt="Filip"></a>
+  <nav aria-label="Main">
+    <a href="#work">Videos</a>
+    <a href="#ai">Reels</a>
+    <a href="#services">Services</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="top-right">
+    <a href="#contact" class="btn btn-light btn-small">Start a project</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
 
-<img src="logo.svg" class="hero-logo">
+<main>
 
-<div class="hero-content">
-<h1><span>B2B SaaS & Corporate Videos that explain products and drive results.</span></h1>
-<p>Explainer videos, product demos, onboarding & sales visuals for tech and corporate teams</p>
-<div class="logo-strip">
-<div class="logo-track">
-<img src="1.png"><img src="2.png"><img src="3.png"><img src="4.png">
-<img src="5.png"><img src="6.png"><img src="7.png"><img src="8.png">
-<img src="9.png"><img src="10.png"><img src="11.png"><img src="12.png">
-<img src="13.png"><img src="14.png"><img src="15.png"><img src="16.png">
-<img src="17.png"><img src="18.png"><img src="19.png"><img src="20.png">
-<img src="21.png"><img src="22.png"><img src="23.png"><img src="24.png">
-<img src="25.png"><img src="26.png"><img src="27.png"><img src="28.png">
-<img src="29.png"><img src="30.png">
-</div>
-</div>
-<div class="testimonial" id="testimonial"></div>
-<div class="hero-badges">
-<img src="badge1.png">
-<img src="badge2.png">
-</div>
-</div>
+<section class="hero">
+  <a href="#ai" class="badge"><span class="badge-tag">New</span>AI Ads &amp; Brand Films, Crafted by Hand</a>
+  <h1>Product Videos<br>That Make SaaS<br><span class="grad">Make Sense.</span></h1>
+  <p class="lead">Launch videos, product ads and AI brand films that turn a complex product into a story people get in seconds. 12+ years of editing and motion design, 1,000+ projects delivered.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn btn-light">Start a project</a>
+    <a href="#work" class="btn btn-glass">See the work</a>
+  </div>
+  <p class="trust"><span class="stars" aria-label="Five stars">★★★★★</span> 99% Client Satisfaction, 200+ clients worldwide</p>
 
-<div class="cta">
-<div class="arrow">↓</div>
-<button id="letsWork">Let’s Work</button>
-</div>
+  <div class="reel-stage">
+    <figure class="reel" id="reel">
+      <div class="reel-frame">
+        <video id="reelVideo" src="media/showreel.mp4" poster="media/showreel.jpg" muted autoplay loop playsinline preload="metadata"></video>
+        <button class="reel-sound" id="reelSound" aria-pressed="false">Play with sound</button>
+      </div>
+      <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="Showreel position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="track track-v" id="trackV"></div>
+        <div class="track track-a"></div>
+        <div class="playhead" id="playhead"><span class="tc" id="timecode">00:00:00:00</span></div>
+      </div>
+    </figure>
+  </div>
 </section>
 
-<div class="main-content">
-<div class="showreel-title"><span class="light">Portfolio</span> <span class="bold">Showreel</span></div>
-<div class="main-video">
-<img src="thumbnailportfolio.jpg" class="thumb-cover">
-<iframe data-src="https://player.vimeo.com/video/1140949021?autoplay=1&muted=1" allow="autoplay"></iframe>
-</div>
+<section class="clients" aria-label="Clients">
+  <p>Trusted by product, media and brand teams</p>
+  <div class="logo-row"><div class="logo-track" id="logoTrack"></div></div>
+</section>
 
-<!-- CATEGORIES WITH THUMBNAILS -->
-<div class="category-title"><span class="light">motion</span> <span class="bold">graphics</span></div>
-<div class="grid">
-<div class="thumb" data-video="https://player.vimeo.com/video/1138054770"><img src="thumbnail1.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141698264"><img src="thumbnail2.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1103151848"><img src="thumbnail3.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1103151953"><img src="thumbnail4.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141697510"><img src="thumbnail5.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141697913"><img src="thumbnail6.jpg"></div>
-</div>
+<section class="stats" aria-label="In numbers">
+  <div><strong data-count="1000" data-suffix="+">0</strong><span>Projects Delivered</span></div>
+  <div><strong data-count="12" data-suffix="+">0</strong><span>Years of Editing &amp; Motion Design</span></div>
+  <div><strong data-count="200" data-suffix="+">0</strong><span>Clients Worldwide</span></div>
+  <div><strong data-count="100" data-suffix="M+">0</strong><span>Social Media Views</span></div>
+</section>
 
-<div class="category-title"><span class="light">corporate</span> <span class="bold">videos</span></div>
-<div class="grid">
-<div class="thumb" data-video="https://player.vimeo.com/video/1141692729"><img src="thumbnail7.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141692292"><img src="thumbnail8.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141692160"><img src="thumbnail9.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141692551"><img src="thumbnail10.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141692361"><img src="thumbnail11.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141692474"><img src="thumbnail12.jpg"></div>
-</div>
+<section class="ai" id="ai">
+  <div class="section-intro">
+    <p class="eyebrow">AI-Powered Video</p>
+    <h2>AI-Powered Ads. <span class="dim">Refined by Hand.</span></h2>
+    <p class="sub">UGC-style ads, creator reviews, product promos and reels. Every hook, frame and detail refined before delivery.</p>
+  </div>
+  <div class="marquee" id="marqueeA"></div>
+  <div class="marquee reverse" id="marqueeB"></div>
+</section>
 
-<div class="category-title"><span class="light">video</span> <span class="bold">editing</span></div>
-<div class="grid">
-<div class="thumb" data-video="https://player.vimeo.com/video/1141728709"><img src="thumbnail13.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141698755"><img src="thumbnail14.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141698391"><img src="thumbnail15.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141698269"><img src="thumbnail16.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141698487"><img src="thumbnail17.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141697716"><img src="thumbnail18.jpg"></div>
-</div>
+<section class="work" id="work">
+  <div class="section-intro split">
+    <div>
+      <p class="eyebrow">Selected work</p>
+      <h2>From Launch Campaigns <span class="dim">to Social Media Cuts.</span></h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Filter work" id="tabs"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
 
-<div class="category-title"><span class="light">explainer</span> <span class="bold">videos</span></div>
-<div class="grid">
-<div class="thumb" data-video="https://player.vimeo.com/video/1141555865"><img src="thumbnail19.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141555909"><img src="thumbnail20.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141558482"><img src="thumbnail21.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141558472"><img src="thumbnail22.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141555887"><img src="thumbnail23.jpg"></div>
-<div class="thumb" data-video="https://player.vimeo.com/video/1141555937"><img src="thumbnail24.jpg"></div>
-</div>
+<section class="services" id="services">
+  <div class="section-intro">
+    <p class="eyebrow">Services</p>
+    <h2>What I Create <span class="dim">for SaaS &amp; Brand Teams.</span></h2>
+  </div>
+  <div class="bento">
+    <article class="tile tile-wide">
+      <video muted loop playsinline preload="none" data-src="media/futuri-saas-loop.mp4?v=2" poster="media/futuri-saas.jpg?v=2"></video>
+      <div class="tile-body">
+        <h3>Launch &amp; Product Videos</h3>
+        <p>30–90 seconds. Real product screens, motion design, voiceover and sound, shaped into a clear, compelling story.</p>
+        <ul class="tags"><li>30 to 90 seconds</li><li>16:9 and 9:16</li><li>Voice and sound</li></ul>
+      </div>
+    </article>
+    <article class="tile">
+      <video muted loop playsinline preload="none" data-src="media/uw-ugc-couch-loop.mp4?v=2" poster="media/uw-ugc-couch.jpg?v=2"></video>
+      <div class="tile-body">
+        <h3>AI-Powered Ad Creative</h3>
+        <p>UGC-style ads, creator ads and explainers for paid social. Multiple hook variations per concept, in 9:16, 1:1 and 16:9.</p>
+        <ul class="tags"><li>Hook variants</li><li>9:16, 1:1, 16:9</li><li>Weekly batches</li></ul>
+      </div>
+    </article>
+    <article class="tile">
+      <video muted loop playsinline preload="none" data-src="media/pietra-film-loop.mp4?v=4" poster="media/pietra-film.jpg?v=4"></video>
+      <div class="tile-body">
+        <h3>AI-Powered Brand Films</h3>
+        <p>Cinematic films created with AI-powered video and refined through editing, color grading, motion graphics and sound design.</p>
+        <ul class="tags"><li>AI-powered video</li><li>Color Grading &amp; Sound Design</li></ul>
+      </div>
+    </article>
+    <article class="tile tile-wide">
+      <video muted loop playsinline preload="none" data-src="media/zepter-loop.mp4?v=2" poster="media/zepter.jpg?v=2"></video>
+      <div class="tile-body">
+        <h3>Ongoing Editing</h3>
+        <p>Reels, ads and cut-downs every week from your footage, podcasts and webinars. One editor who knows your brand.</p>
+        <ul class="tags"><li>Reels and ads</li><li>Podcast cut-downs</li><li>Captions</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
 
-<!-- BIG VIDEO OVERLAY -->
-<div class="big-video-overlay" id="bigVideoOverlay">
-<div class="close-btn" id="closeBigVideo">×</div>
-<iframe src="" allowfullscreen allow="autoplay"></iframe>
-</div>
+<section class="process" id="process">
+  <div class="section-intro">
+    <p class="eyebrow">Process</p>
+    <h2>From First Call <span class="dim">to Final Delivery in 1–2 Weeks.</span></h2>
+  </div>
+  <div class="steps-progress" aria-hidden="true"><span id="stepsBar"></span></div>
+  <ol class="steps" id="steps">
+    <li>
+      <div class="viz viz-call" aria-hidden="true">
+        <div class="cav you"><span>You</span></div>
+        <div class="cwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cav me"><span>F</span></div>
+        <div class="crec"><b></b>00:14</div>
+      </div>
+      <span class="step-no">Step 1</span>
+      <h3>Call</h3><p>We talk about the product, the audience and where the video will live.</p>
+    </li>
+    <li>
+      <div class="viz viz-board" aria-hidden="true">
+        <div class="script"><i></i><i></i><i></i><i></i></div>
+        <div class="frames">
+          <b><svg viewBox="0 0 64 40"><path d="M6 32 L22 16 L34 26 L44 18 L58 32"/><circle cx="48" cy="11" r="4"/></svg></b>
+          <b><svg viewBox="0 0 64 40"><rect x="10" y="8" width="44" height="24" rx="3"/><path d="M16 26 h18 M16 20 h28"/></svg></b>
+          <b><svg viewBox="0 0 64 40"><circle cx="32" cy="16" r="7"/><path d="M18 36 q14 -14 28 0"/></svg></b>
+        </div>
+      </div>
+      <span class="step-no">Step 2</span>
+      <h3>Script &amp; Storyboard</h3><p>You approve the words and the frames before anything is animated.</p>
+    </li>
+    <li>
+      <div class="viz viz-anim" aria-hidden="true"><div class="vt"><s></s><s></s><s></s><s></s><s></s></div><div class="vt a"></div><em></em></div>
+      <span class="step-no">Step 3</span>
+      <h3>First Version</h3><p>An early video version with voiceover, visuals and timing, giving you a clear idea of the final result before production is complete.</p>
+    </li>
+    <li>
+      <div class="viz viz-deliver" aria-hidden="true">
+        <div class="fmt r169"><em>16:9</em><s></s></div>
+        <div class="fmt r916"><em>9:16</em><s></s></div>
+        <div class="fmt r11"><em>1:1</em><s></s></div>
+      </div>
+      <span class="step-no">Step 4</span>
+      <h3>Final Delivery</h3><p>Every format you need, with captions and source files.</p>
+    </li>
+  </ol>
+</section>
 
-<!-- CONTACT FORM -->
-<div class="contact-form">
-<input type="text" placeholder="Your Name" id="name" required>
-<input type="email" placeholder="Your Email" id="emailInput" required>
-<textarea placeholder="Your Message" id="message" rows="5" required></textarea>
-<button id="submitBtn">Send Message</button>
-</div>
+<section class="quotes" aria-label="Client testimonials">
+  <div class="section-intro">
+    <p class="eyebrow">Clients</p>
+    <h2>Don't Take My Word for It. <span class="dim">See What the People Behind the Brands Have to Say.</span></h2>
+  </div>
+  <div class="quote-grid">
+    <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Always exceptional work. Highly recommend. The best!</p><cite><b>Daniel Anstandig</b>CEO, Futuri Media</cite></blockquote>
+    <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Fast, professional delivery with clear communication.</p><cite><b>Pouria Mojabi</b>CEO, Supportiv</cite></blockquote>
+    <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Creative, precise and consistently reliable execution.</p><cite><b>Kevin Lofgren</b>CTO, Object Spectrum</cite></blockquote>
+  </div>
+</section>
 
-<div class="bottom-contact">
-<div class="line1">or contact me directly:</div>
-<div class="line2">filip.paunovski@gmail.com</div>
-</div>
-<img src="logo.svg" class="bottom-logo">
+<section class="faq" id="faq">
+  <div class="section-intro">
+    <p class="eyebrow">FAQ</p>
+    <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-list">
+    <details><summary>How long does a launch video take?</summary><p>Usually one to two weeks from the first call to final files, depending on length and how quickly feedback comes back.</p></details>
+    <details><summary>What do you need from me?</summary><p>Access to the product or screen recordings, your brand assets, and a short brief on who the video is for. I handle script, storyboard, motion, edit and sound.</p></details>
+    <details><summary>Is everything made with AI?</summary><p>No. AI is one tool among many. Product videos use your real screens and motion design. AI is used for ad variations, b-roll and cinematic shots, and every frame is edited and checked by hand.</p></details>
+    <details><summary>Who owns the files?</summary><p>You do. You get the finished videos and the project files, and nothing with a real person's face or voice is made without your approval.</p></details>
+    <details><summary>How many revisions are included?</summary><p>Two rounds on the storyboard and two on the edit. Most projects need fewer, because you see the first version before final animation starts.</p></details>
+  </div>
+</section>
 
-<script>
-// DISABLE RIGHT CLICK
-document.addEventListener('contextmenu', e => e.preventDefault());
+<section class="contact" id="contact">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <h2>Let's Talk About Your Product.</h2>
+  <p class="sub">Tell me a little about your project. I'll get back to you with ideas and a clear plan for your video.</p>
+  <form id="contactForm" novalidate>
+    <label>Name<input type="text" name="name" autocomplete="name" required></label>
+    <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+    <label class="full">What do you need?<textarea name="message" rows="4" required></textarea></label>
+    <button type="submit" class="btn btn-yellow">Send message</button>
+    <p class="form-status" id="formStatus" role="status"></p>
+  </form>
+  <p class="direct">Or write to <a href="mailto:filip.paunovski@gmail.com">filip.paunovski@gmail.com</a></p>
+</section>
 
-// LOGO INTRO
-setTimeout(()=>{
-  document.querySelector('.logo-overlay').style.display='none';
-  document.getElementById('heroSection').style.opacity=1;
-},2000);
+</main>
 
-// BACKGROUND FADE CONTROL
-const bg1 = document.getElementById('background1');
-const bg2 = document.getElementById('background2');
-const heroSection = document.getElementById('heroSection');
-const mainVideo = document.querySelector('.main-video');
-const bg2MaxOpacity = 0.5;
+<footer>
+  <img src="logo.svg" alt="Filip" class="foot-logo">
+  <p>Filip Paunovski — Video Editor &amp; Motion Designer. Belgrade, working worldwide.</p>
+  <div class="badges"><img src="badge1.png" alt="Upwork badge"><img src="badge2.png" alt="Adobe badge"></div>
+</footer>
 
-window.addEventListener('scroll', ()=>{
-  const scrollY = window.scrollY;
-  const heroHeight = heroSection.offsetHeight;
-  const docHeight = document.body.scrollHeight - window.innerHeight;
+<dialog id="player" aria-label="Video player">
+  <button class="close" id="closePlayer" aria-label="Close video">Close</button>
+  <video id="playerVideo" controls playsinline></video>
+  <p id="playerCaption"></p>
+</dialog>
 
-  bg1.style.opacity = Math.max(0, 1 - scrollY/(heroHeight/2));
-
-  const videoTop = mainVideo.offsetTop;
-  const fadeStart = videoTop - window.innerHeight/2;
-  if(scrollY >= fadeStart){
-    bg2.style.opacity = Math.min(bg2MaxOpacity, bg2MaxOpacity*(scrollY - fadeStart)/200);
-  }
-  const bottomFadeStart = docHeight - 200;
-  if(scrollY > bottomFadeStart){
-    bg2.style.opacity = Math.max(0, bg2MaxOpacity - ((scrollY - bottomFadeStart)/200)*bg2MaxOpacity);
-  }
-});
-
-// SCROLL SNAP
-let scrollLocked = false;
-window.addEventListener('wheel', e => {
-  if (scrollLocked) return;
-  const delta = e.deltaY;
-  const heroHeight = heroSection.offsetHeight;
-  const scrollPos = window.scrollY;
-  const offset = 75;
-
-  if (delta > 0 && scrollPos <= 0) {
-    scrollLocked = true;
-    window.scrollTo({ top: heroHeight + offset, behavior: "smooth" });
-    setTimeout(() => { scrollLocked = false; }, 800);
-    e.preventDefault();
-  } else if (delta < 0 && scrollPos > heroHeight && scrollPos <= heroHeight + offset) {
-    scrollLocked = true;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(() => { scrollLocked = false; }, 800);
-    e.preventDefault();
-  }
-},{ passive:false });
-
-// TESTIMONIALS
-const testimonials=[ 
-  ["Always exceptional work. Highly recommend. The best!","Daniel Anstandig, CEO, Futuri Media"], 
-  ["Fast, professional delivery with clear communication.","Pouria Mojabi, CEO, Supportiv"], 
-  ["Creative, precise and consistently reliable execution.","Kevin Lofgren, CTO, Object Spectrum"] 
-];
-let tIdx=0;
-const tEl=document.getElementById('testimonial');
-function showTestimonial(){
-  tEl.style.opacity=0;
-  setTimeout(()=>{
-    tEl.innerHTML=`<p>“${testimonials[tIdx][0]}”</p><strong>${testimonials[tIdx][1]}</strong>`;
-    tEl.style.opacity=1;
-    tIdx=(tIdx+1)%testimonials.length;
-  },500);
-}
-showTestimonial();
-setInterval(showTestimonial,5000);
-
-// SCROLL REVEAL
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.style.opacity=1;
-      e.target.style.transform="translateY(0)";
-    }
-  })
-},{threshold:.2});
-document.querySelectorAll('.category-title,.thumb,.main-video,.bottom-contact,.bottom-logo')
-.forEach(el=>obs.observe(el));
-
-// LETS WORK BUTTON SCROLL
-document.getElementById('letsWork').addEventListener('click',()=>{
-  document.querySelector('.contact-form').scrollIntoView({behavior:"smooth"});
-});
-
-// CONTACT FORM SUBMIT
-document.getElementById('submitBtn').addEventListener('click',()=>{
-  const name=document.getElementById('name').value;
-  const email=document.getElementById('emailInput').value;
-  const msg=document.getElementById('message').value;
-  if(name && email && msg){
-    fetch('https://formspree.io/f/xykkyqpn',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:name,email:email,message:msg})
-    }).then(r=>{
-      alert("Message sent!");
-      document.getElementById('name').value="";
-      document.getElementById('emailInput').value="";
-      document.getElementById('message').value="";
-    }).catch(e=>{alert("Error sending message.")});
-  } else { alert("Please fill all fields."); }
-});
-
-// SCROLL TO TOP ON REFRESH
-window.onbeforeunload=function(){window.scrollTo(0,0);}
-
-// LAZY-LOAD MAIN VIDEO
-const mainIframe = mainVideo.querySelector('iframe');
-const thumbCover = mainVideo.querySelector('.thumb-cover');
-thumbCover.style.display='block';
-mainIframe.style.display='none';
-const showreelObserver = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      if(!mainIframe.src){
-        mainIframe.src = mainIframe.dataset.src;
-        mainIframe.onload = ()=>{
-          thumbCover.style.display='none';
-          mainIframe.style.display='block';
-        }
-      }
-    }
-  });
-},{threshold:0.5});
-showreelObserver.observe(mainVideo);
-
-// THUMBNAIL CLICK BIG VIDEO
-const bigOverlay = document.getElementById('bigVideoOverlay');
-const bigIframe = bigOverlay.querySelector('iframe');
-const thumbs = document.querySelectorAll('.thumb');
-thumbs.forEach(t=>{
-  t.addEventListener('click',()=>{
-    bigOverlay.classList.add('show');
-    bigIframe.src = t.dataset.video + "?autoplay=1";
-  });
-});
-document.getElementById('closeBigVideo').addEventListener('click',()=>{
-  bigOverlay.classList.remove('show');
-  bigIframe.src="";
-});
-document.addEventListener('keydown', e=>{
-  if(e.key==="Escape"){ bigOverlay.classList.remove('show'); bigIframe.src=""; }
-});
-
-// AUTO-PLAY MAIN PORTFOLIO VIDEO ON PAGE LOAD
-window.addEventListener('load', () => {
-  if(!mainIframe.src){
-    mainIframe.src = mainIframe.dataset.src;
-    mainIframe.onload = () => {
-      thumbCover.style.display = 'none';
-      mainIframe.style.display = 'block';
-    }
-  }
-});
-
-// THUMBNAIL HOVER GLOW
-thumbs.forEach(t => {
-  t.addEventListener('mouseenter', () => {
-    t.style.boxShadow = '0 0 21px rgba(255,255,255,0.7), 0 0 55px rgba(255,255,255,0.35), 0 0 100px rgba(255,255,255,0.1)';
-    t.style.transform = 'translateY(-2px)';
-  });
-  t.addEventListener('mouseleave', () => {
-    t.style.boxShadow = '0 0 16px rgba(255,255,255,0.2), 0 0 30px rgba(255,255,255,0.15)';
-    t.style.transform = 'translateY(0)';
-  });
-});
-</script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js?v=12"></script>
 </body>
 </html>
-

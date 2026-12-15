@@ -12,7 +12,7 @@ const V = (id, client, title, note, v=false, result="") => ({id, client, title, 
 
 const TABS = [
   {key:"featured", label:"Featured", items:[
-    V("saas-nexus","Nexus","SaaS Launch Campaign","Dashboard UI, 3D product shots and kinetic type"),
+    V("saas-nexus","Nexus","SaaS Launch Campaign","Dashboard UI, 3D Product Shot, Teaser"),
     V("saas-promo","Calmly","SaaS Product Promo","From chaos to focus in 27 seconds"),
     V("futuri-saas","Futuri","SaaS Explainer Video","3D UI, kinetic type, product story"),
     V("pietra-film","Pietra","Cinematic Launch Video","AI-powered video, refined by hand"),

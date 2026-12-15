@@ -600,3 +600,19 @@ h2{max-width:none}
 .tile h3{font-size:clamp(24px,2.2vw,30px);text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .tile-body p{color:#e2e2e6;font-size:16px;line-height:1.55;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .tags li{color:#0a0a0a;background:rgba(255,209,21,.92);border-color:transparent;font-weight:600}
+
+/* Phones: let headlines flow naturally (no forced line breaks), sizes that fit */
+@media (max-width:640px){
+  h1 br,h2 br{display:none}
+  .hero h1{font-size:clamp(38px,11vw,52px);line-height:1.02}
+  .hero h1 > .grad{display:block}
+  .hero h1 .w.grad{display:inline-block}
+  h2{font-size:clamp(30px,8.6vw,40px);line-height:1.06}
+  .contact h2{font-size:clamp(32px,9vw,42px)}
+  .lead{font-size:16px}
+  .section-intro .sub{font-size:15px}
+}
+
+/* Phones: no lonely word on its own line */
+@media (max-width:640px){h1,h2,h3,.dim,.badge{text-wrap:balance}p,.note,.faq-list summary,blockquote p{text-wrap:pretty}}
+

@@ -616,3 +616,7 @@ h2{max-width:none}
 /* Phones: no lonely word on its own line */
 @media (max-width:640px){h1,h2,h3,.dim,.badge{text-wrap:balance}p,.note,.faq-list summary,blockquote p{text-wrap:pretty}}
 
+
+footer p{max-width:70ch;line-height:1.6}
+.foot-name{color:var(--yellow);font-weight:650;margin-right:6px}
+

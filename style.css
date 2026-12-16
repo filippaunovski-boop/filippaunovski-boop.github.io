@@ -701,3 +701,28 @@ footer p{max-width:70ch;line-height:1.6}
 .clients p{font-size:clamp(15px,1.3vw,18px);color:#cfcfd4;letter-spacing:0}
 .clients p b{color:var(--yellow);font-weight:650}
 .logo-track img{opacity:.72}
+
+/* Tablet and small laptops: About stacks, its four cards sit 2 x 2 under the text */
+@media (max-width:1000px){
+  .about-grid{grid-template-columns:1fr!important}
+  .about-stats{grid-template-rows:none;height:auto}
+  .ast{min-height:0;gap:18px}
+  .ast strong{font-size:clamp(46px,8vw,66px)}
+}
+/* Tablet: two wide cards or three reels per row instead of one huge card */
+@media (min-width:641px) and (max-width:820px){
+  .card{grid-column:span 6}
+  .card.vertical{grid-column:span 4}
+}
+@media (min-width:641px){.grid .card:not(.vertical):last-child:nth-child(odd){grid-column:4 / span 6}}
+
+@media (max-width:640px){.ast strong{font-size:clamp(30px,9vw,40px)}.ast{padding:18px 14px 16px}.ast b{font-size:14px}}
+
+
+/* reels: client and type always on two lines, so every card in a row lines up */
+.card.vertical .ttl{flex-direction:column;align-items:flex-start;gap:2px}
+@media (max-width:640px){.card.vertical .ttl strong{font-size:17px}.card.vertical .ttl .typ{font-size:15px}.card.vertical .meta .note{font-size:13px}}
+
+
+@media (max-width:640px){.quote-grid blockquote p{font-size:17px}}
+

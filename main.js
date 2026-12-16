@@ -54,10 +54,10 @@ const TABS = [
     V("uw-start-labs","u-wellness","Start With Labs","Product promo",true),
   ]},
   {key:"social", label:"Social media reels", items:[
-    V("insta-ad","Filip","My Story","Kinetic type and motion design",true),
+    V("insta-ad","Brand Storytelling","Instagram Ad","Kinetic type and motion design",true),
     V("konstanta","Konstanta","Instagram Ad","Photo and motion mix",true),
     V("sr-pietra-ig","Pietra","Instagram Ad","Product reel",true),
-    V("sr-ig3","Filip","Instagram Ad","Kinetic type and motion design",true),
+    V("sr-ig3","Messaging Campaign","Instagram Ad","Bold type, 3D and motion design",true),
     V("stocklift-vertical","StockLift","SaaS App Ad","Vertical cut for social",true),
     V("pietra-interview","Pietra","Interview Edit","For social media",true),
     V("zepter-palace","Zepter Palace","Real Estate Ad","Property tour with motion data",true),

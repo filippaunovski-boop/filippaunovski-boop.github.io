@@ -199,7 +199,7 @@ const tio = new IntersectionObserver(es => es.forEach(e => {
   const v = e.target.querySelector("video");
   if (e.isIntersecting && !reduceMotion) { if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause();
 }), {threshold:.25});
-document.querySelectorAll(".tile").forEach(t => tio.observe(t));
+document.querySelectorAll(".tile, .abm").forEach(t => tio.observe(t));
 
 // ---------- Player ----------
 const dlg = document.getElementById("player"), pv = document.getElementById("playerVideo");

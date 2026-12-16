@@ -731,3 +731,58 @@ footer p{max-width:70ch;line-height:1.6}
 .timeline{touch-action:pan-y;-webkit-user-select:none}
 @media (pointer:coarse){.timeline{padding-top:18px;padding-bottom:20px}.playhead .tc{pointer-events:none}}
 
+
+/* ===== About me v2: short text, real work as the picture, numbers in one row ===== */
+.about{max-width:var(--maxw);width:calc(100% - 2*var(--pad));margin:clamp(72px,9vw,128px) auto 0}
+.ab-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,72px);align-items:center}
+.ab-text h2{font-size:clamp(36px,4.4vw,60px);line-height:1.02;margin:0}
+.ab-lead{margin-top:26px;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(19px,1.7vw,23px);line-height:1.45;font-weight:500;color:#e9e9ec;max-width:30ch;text-wrap:pretty}
+.ab-promise{margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);max-width:46ch}
+.ab-promise b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(20px,1.9vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.ab-promise b em{font-style:normal;color:var(--yellow)}
+.ab-promise p{margin-top:10px;color:#9d9da3;font-size:16px;line-height:1.6}
+.ab-text .btn{margin-top:30px}
+.ab-mosaic{position:relative;height:560px}
+.abm{position:absolute;border-radius:20px;overflow:hidden;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.9)}
+.abm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abm1{left:0;top:40px;width:62%;aspect-ratio:16/9}
+.abm2{right:0;top:0;width:31%;aspect-ratio:9/16;box-shadow:0 0 0 2px rgba(255,209,21,.55),0 30px 70px -20px rgba(255,190,0,.3)}
+.abm3{left:8%;bottom:0;width:27%;aspect-ratio:9/16}
+.abm4{right:6%;bottom:24px;width:52%;aspect-ratio:16/9}
+.ab-chip{position:absolute;left:44%;top:48%;transform:translate(-50%,-50%);z-index:3;background:rgba(10,10,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,209,21,.4);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 10px 40px -10px rgba(0,0,0,.8)}
+.ab-chip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4d;margin-right:8px;vertical-align:1px}
+.ab-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid rgba(255,255,255,.1)}
+.ab-stats > div{padding-top:28px;min-width:0}
+.ab-stats > div + div{padding-left:28px;border-left:1px solid rgba(255,255,255,.1)}
+.ab-stats strong{display:block;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(44px,5vw,72px);letter-spacing:-.05em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#FFF1A8,#FFD115 55%,#E9A800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-stats span{display:block;margin-top:10px;color:#a6a6ac;font-size:15px;line-height:1.4}
+/* tablet: text above, the work wide below it */
+@media (max-width:1000px){.ab-grid{grid-template-columns:1fr}.ab-mosaic{height:auto;aspect-ratio:16/11;max-width:720px;width:100%;margin:0 auto}}
+/* phone: a clean, even picture grid (no overlaps), numbers 2 x 2 */
+@media (max-width:640px){
+  .ab-text h2{font-size:clamp(32px,9vw,40px)}
+  .ab-lead{font-size:18px;margin-top:18px}
+  .ab-promise{margin-top:20px;padding-top:18px}.ab-promise b{font-size:20px}.ab-promise p{font-size:15px}
+  .ab-text .btn{margin-top:22px}
+  .ab-mosaic{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .abm{position:relative;inset:auto;width:auto;border-radius:16px}
+  .abm1{grid-column:1 / -1;order:1;aspect-ratio:16/9;top:0}
+  .abm2{order:2;aspect-ratio:9/16;top:0}
+  .abm3{order:3;aspect-ratio:9/16;left:0;bottom:0}
+  .abm4{display:none}
+  .ab-chip{left:50%;top:auto;bottom:-14px;transform:translateX(-50%);font-size:13px;padding:8px 14px}
+  .ab-stats{grid-template-columns:1fr 1fr;margin-top:44px}
+  .ab-stats > div{padding:20px 0 18px}
+  .ab-stats > div + div{padding-left:0;border-left:0}
+  .ab-stats > div:nth-child(2n){padding-left:16px;border-left:1px solid rgba(255,255,255,.1)}
+  .ab-stats > div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .ab-stats strong{font-size:clamp(34px,10vw,44px)}
+  .ab-stats span{font-size:13.5px}
+}
+/* client logos a little larger */
+.logo-track img{height:48px}
+@media (max-width:640px){.logo-track img{height:38px;margin-right:44px}}
+
+.ab-promise b em{white-space:nowrap}
+

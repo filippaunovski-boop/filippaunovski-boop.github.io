@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 
@@ -81,21 +81,30 @@
 </section>
 
 <section class="about" id="about" aria-labelledby="aboutTitle">
-  <div class="about-grid">
-    <div class="about-text">
+  <div class="ab-grid">
+    <div class="ab-text">
       <p class="eyebrow">About me</p>
       <h2 id="aboutTitle">12 Years of Making Complex Products <span class="dim">Feel Simple.</span></h2>
-      <p class="about-lead">I'm Filip, a video editor and motion designer. I turn complicated products into videos people understand in seconds and still remember after they scroll.</p>
-      <p>Every project starts with one question: what does your viewer need to feel to say yes? Then I build the story, the motion and the sound around that answer. I combine more than a decade of editing craft with AI-powered production, so you get the speed of AI and the eye of an editor who checks every frame.</p>
-      <p>You work with me directly, from the first call to the final file. No account managers, no hand-offs, no surprises.</p>
+      <p class="ab-lead">I'm Filip, a video editor and motion designer. I turn complicated products into videos people understand in seconds.</p>
+      <div class="ab-promise">
+        <b>Every video is made by me, <em>frame by frame.</em></b>
+        <p>AI helps me produce faster. The story, the edit, the motion and every final file come from my own hands.</p>
+      </div>
       <a href="#contact" class="btn btn-yellow">Start a project</a>
     </div>
-    <div class="about-stats">
-      <div class="ast"><strong data-count="1000" data-suffix="+">0</strong><div><b>Projects delivered</b><span>Launch films, product ads, reels and brand stories, from 15-second hooks to full films.</span></div></div>
-      <div class="ast"><strong data-count="12" data-suffix="+">0</strong><div><b>Years of editing &amp; motion design</b><span>Long before AI, and now with it. The craft is what makes the AI look good.</span></div></div>
-      <div class="ast"><strong data-count="200" data-suffix="+">0</strong><div><b>Clients worldwide</b><span>SaaS startups, media companies, agencies and brands across the US, Europe and Australia.</span></div></div>
-      <div class="ast"><strong data-count="100" data-suffix="M+">0</strong><div><b>Social media views</b><span>Hooks that stop the scroll and edits that hold attention to the last frame.</span></div></div>
+    <div class="ab-mosaic" aria-hidden="true">
+      <div class="abm abm1"><video muted loop playsinline preload="none" poster="media/futuri-saas.webp?v=5" data-src="media/futuri-saas-loop.mp4?v=4"></video></div>
+      <div class="abm abm2"><video muted loop playsinline preload="none" poster="media/konstanta.webp?v=5" data-src="media/konstanta-loop.mp4?v=4"></video></div>
+      <div class="abm abm3"><video muted loop playsinline preload="none" poster="media/sr-pietra-ig.webp?v=5" data-src="media/sr-pietra-ig-loop.mp4?v=4"></video></div>
+      <div class="abm abm4"><video muted loop playsinline preload="none" poster="media/pietra-film.webp?v=5" data-src="media/pietra-film-loop.mp4?v=4"></video></div>
+      <span class="ab-chip"><i></i>Edited by Filip</span>
     </div>
+  </div>
+  <div class="ab-stats">
+    <div><strong data-count="1000" data-suffix="+">0</strong><span>Projects delivered</span></div>
+    <div><strong data-count="12" data-suffix="+">0</strong><span>Years of editing &amp; motion design</span></div>
+    <div><strong data-count="200" data-suffix="+">0</strong><span>Clients worldwide</span></div>
+    <div><strong data-count="100" data-suffix="M+">0</strong><span>Social media views</span></div>
   </div>
 </section>
 
@@ -265,6 +274,6 @@
 </dialog>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=22"></script>
+<script src="main.js?v=23"></script>
 </body>
 </html>

@@ -241,10 +241,12 @@ requestAnimationFrame(frame);
 const seek = e => { const r = timeline.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (e.clientX - r.left - 16) / (r.width - 32))); reelVideo.currentTime = p * (reelVideo.duration || 0); };
 let drag = false;
 // On a phone a touch only seeks on tap; the finger stays free to scroll the page past the reel
-timeline.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; drag = true; timeline.setPointerCapture(e.pointerId); seek(e); });
-timeline.addEventListener("click", e => { if (!drag) seek(e); });
+// Finger or mouse: press and slide along the timeline to scrub. The timeline only claims sideways
+// moves (touch-action: pan-y), so an up/down swipe over it still scrolls the page.
+timeline.addEventListener("pointerdown", e => { drag = true; try { timeline.setPointerCapture(e.pointerId); } catch {} seek(e); });
+timeline.addEventListener("pointercancel", () => drag = false);
 timeline.addEventListener("pointermove", e => { if (drag) seek(e); });
-timeline.addEventListener("pointerup", () => setTimeout(() => drag = false, 0));
+timeline.addEventListener("pointerup", () => drag = false);
 timeline.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") reelVideo.currentTime += 2;
   if (e.key === "ArrowLeft") reelVideo.currentTime -= 2;

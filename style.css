@@ -726,3 +726,8 @@ footer p{max-width:70ch;line-height:1.6}
 
 @media (max-width:640px){.quote-grid blockquote p{font-size:17px}}
 
+
+/* the reel timeline: sideways finger drags scrub, vertical swipes scroll */
+.timeline{touch-action:pan-y;-webkit-user-select:none}
+@media (pointer:coarse){.timeline{padding-top:18px;padding-bottom:20px}.playhead .tc{pointer-events:none}}
+

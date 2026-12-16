@@ -28,7 +28,7 @@ const TABS = [
     V("futuribooks","Futuri Books","Launch Ad","Problem to solution with real product screens"),
     V("contentcloud","Content Cloud","Product Teaser","Fast UI walkthrough"),
     V("vertikal","Vertikal RMS","Product Promo","B2B compliance software, explained"),
-    V("eh-campaign","E-House","Campaign Video","Engineering product campaign"),
+    V("eh-campaign","GavanGraham","Campaign Video","E-House engineering campaign"),
     V("stocklift-google","StockLift","Google Ad Video","App launch ad for Google campaigns"),
   ]},
   {key:"aiads", label:"AI ads & UGC", items:[
@@ -83,7 +83,6 @@ const TABS = [
     V("berighteous","BeRighteous","Animated Explainer Video","2D animation, logistics"),
     V("loveandpeace","Rhythm & Truth","Animated Music Video","2D animation"),
     V("atlantic-wp","Atlantic.net","Animated Explainer Video","WordPress hosting"),
-    V("atlantic","Atlantic.net","Animated Explainer Video","HIPAA compliant hosting"),
     V("gruponoa","Grupo Noa International","Animated Explainer Video","2D animation"),
     V("principal","Principal Computers","Animated Ad","2D character animation"),
   ]},

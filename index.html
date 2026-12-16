@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -67,11 +67,25 @@
   <div class="logo-row"><div class="logo-track" id="logoTrack"></div></div>
 </section>
 
-<section class="stats" aria-label="In numbers">
-  <div><strong data-count="1000" data-suffix="+">0</strong><span>Projects Delivered</span></div>
-  <div><strong data-count="12" data-suffix="+">0</strong><span>Years of Editing &amp; Motion Design</span></div>
-  <div><strong data-count="200" data-suffix="+">0</strong><span>Clients Worldwide</span></div>
-  <div><strong data-count="100" data-suffix="M+">0</strong><span>Social Media Views</span></div>
+<section class="about" id="about" aria-labelledby="aboutTitle">
+  <div class="about-head">
+    <p class="eyebrow">About me</p>
+    <h2 id="aboutTitle">12 Years of Making Complex Products <span class="dim">Feel Simple.</span></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="about-lead">I'm Filip, a video editor and motion designer. I turn complicated products into videos people understand in seconds and still remember after they scroll.</p>
+      <p>Every project starts with one question: what does your viewer need to feel to say yes? Then I build the story, the motion and the sound around that answer. I combine more than a decade of editing craft with AI-powered production, so you get the speed of AI and the eye of an editor who checks every frame.</p>
+      <p>You work with me directly, from the first call to the final file. No account managers, no hand-offs, no surprises.</p>
+      <a href="#contact" class="btn btn-yellow">Start a project</a>
+    </div>
+    <div class="about-stats">
+      <div class="ast"><strong data-count="1000" data-suffix="+">0</strong><b>Projects delivered</b><span>Launch films, product ads, reels and brand stories, from 15-second hooks to full films.</span></div>
+      <div class="ast"><strong data-count="12" data-suffix="+">0</strong><b>Years of editing &amp; motion design</b><span>Long before AI, and now with it. The craft is what makes the AI look good.</span></div>
+      <div class="ast"><strong data-count="200" data-suffix="+">0</strong><b>Clients worldwide</b><span>SaaS startups, media companies, agencies and brands across the US, Europe and Australia.</span></div>
+      <div class="ast"><strong data-count="100" data-suffix="M+">0</strong><b>Social media views</b><span>Hooks that stop the scroll and edits that hold attention to the last frame.</span></div>
+    </div>
+  </div>
 </section>
 
 <section class="ai" id="ai">
@@ -88,7 +102,7 @@
   <div class="section-intro split">
     <div>
       <p class="eyebrow">Selected work</p>
-      <h2>From Launch Campaigns <span class="dim">to Social Media Cuts.</span></h2>
+      <h2>Proof, Not Promises. <span class="dim">Watch the Work.</span></h2>
     </div>
     <div class="tabs" role="tablist" aria-label="Filter work" id="tabs"></div>
   </div>
@@ -175,7 +189,7 @@
       <div class="viz viz-deliver" aria-hidden="true">
         <div class="fmt r169"><em>16:9</em><s></s></div>
         <div class="fmt r916"><em>9:16</em><s></s></div>
-        <div class="fmt r11"><em>1:1</em><s></s></div>
+        <div class="fmt r34"><em>3:4</em><s></s></div>
       </div>
       <span class="step-no">Step 4</span>
       <h3>Final Delivery</h3><p>Every format you need, with captions and source files.</p>
@@ -188,11 +202,13 @@
     <p class="eyebrow">Clients</p>
     <h2>Don't Take My Word for It. <span class="dim">See What the People Behind <br>the Big Brands Have to Say.</span></h2>
   </div>
-  <div class="quote-grid">
+  <div class="quote-row"><div class="quote-grid" id="quoteTrack">
     <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Always exceptional work. Highly recommend. The best!</p><cite><b>Daniel Anstandig</b>CEO, Futuri Media</cite></blockquote>
     <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Fast, professional delivery with clear communication.</p><cite><b>Pouria Mojabi</b>CEO, Supportiv</cite></blockquote>
     <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Creative, precise and consistently reliable execution.</p><cite><b>Kevin Lofgren</b>CTO, Object Spectrum</cite></blockquote>
-  </div>
+    <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>I hired Filip and his firm for some animation work. His work and contribution to my requirements further enhanced our idea. Filip added tremendous value to my requirement and I will definitely be utilising his services again.</p><cite><b>Robert Brus</b>Property Development Network Australia</cite></blockquote>
+    <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>Filip is a professional video editor and have big respect from me and my team. He is very liked by all the people dealing with, very smart and understand people quickly.</p><cite><b>Yalin Bozkurt</b>Founder, Safe and Sustainable Hotels</cite></blockquote>
+  </div></div>
 </section>
 
 <section class="faq" id="faq">
@@ -211,7 +227,7 @@
 
 <section class="contact" id="contact">
   <div class="contact-glow" aria-hidden="true"></div>
-  <h2>Let's Talk About Your Product.</h2>
+  <h2>Let's Talk About <span class="grad-y">Your Product.</span></h2>
   <p class="sub">Tell me a little about your project. I'll get back to you with ideas and a clear plan for your video.</p>
   <form id="contactForm" novalidate>
     <label>Name<input type="text" name="name" autocomplete="name" required></label>
@@ -238,6 +254,6 @@
 </dialog>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=15"></script>
+<script src="main.js?v=17"></script>
 </body>
 </html>

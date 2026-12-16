@@ -623,3 +623,62 @@ footer p{max-width:70ch;line-height:1.6}
 
 @media (max-width:640px){h2 .dim{display:inline}h2{text-wrap:pretty}}
 
+
+/* ===== Round 3 ===== */
+/* Tabs: a compact 3 + 3 box instead of one long row */
+.tabs{display:grid;grid-template-columns:repeat(3,auto);gap:4px;width:max-content;max-width:100%}
+.tabs button{text-align:center;white-space:nowrap}
+@media (max-width:640px){.tabs{grid-template-columns:repeat(3,1fr);width:100%}.tabs button{padding:9px 6px;font-size:13px;white-space:normal;line-height:1.2}}
+
+/* Loops without a jump: spacing lives on each item, so half the track is exactly one set */
+.logo-track{gap:0}.logo-track img{margin-right:60px;flex:none}
+.marquee{gap:0}.marquee > .reel-card{margin-right:18px}
+
+/* Hero reel: on touch screens the page scrolls through it, and it sits flat */
+.reel,.reel-frame,.reel-frame video,.timeline{touch-action:pan-y}
+@media (hover:none),(max-width:820px){.reel{transform:none!important}}
+
+/* About me */
+.about{max-width:var(--maxw);width:calc(100% - 2*var(--pad));margin:clamp(64px,8vw,120px) auto 0}
+.about-head h2{font-size:clamp(36px,4.6vw,64px);max-width:18ch}
+.about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,4vw,64px);margin-top:clamp(28px,3.5vw,48px);align-items:start}
+.about-text{position:sticky;top:110px}
+.about-text p{color:#b9b9bf;font-size:17px;line-height:1.65;margin:0 0 16px;max-width:52ch;text-wrap:pretty}
+.about-text .about-lead{color:var(--text);font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(21px,1.9vw,26px);line-height:1.4;font-weight:550;letter-spacing:-.015em;margin-bottom:22px}
+.about-text .btn{margin-top:12px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ast{position:relative;padding:28px 26px 26px;border-radius:22px;background:linear-gradient(180deg,rgba(255,209,21,.07),rgba(255,255,255,.015) 45%);border:1px solid rgba(255,255,255,.08);overflow:hidden;transition:border-color .35s,transform .45s var(--ease)}
+.ast::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--yellow),transparent);opacity:.55}
+.ast:hover{border-color:rgba(255,209,21,.35);transform:translateY(-4px)}
+.ast strong{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(54px,5.6vw,84px);font-weight:700;letter-spacing:-.055em;line-height:.95;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#FFF1A8,#FFD115 55%,#E9A800);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.ast b{display:block;margin-top:14px;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.ast span{display:block;margin-top:6px;color:#8e8e93;font-size:14.5px;line-height:1.5}
+.ast:nth-child(2){margin-top:34px}.ast:nth-child(4){margin-top:34px}.ast:nth-child(3){margin-top:-34px}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}.about-text{position:static}}
+@media (max-width:640px){.about-stats{gap:10px}.ast{padding:20px 16px 18px;border-radius:18px}.ast strong{font-size:clamp(40px,12vw,56px)}.ast b{font-size:14.5px;margin-top:10px}.ast span{font-size:13px}
+  .ast:nth-child(2),.ast:nth-child(4){margin-top:24px}.ast:nth-child(3){margin-top:-24px}}
+
+/* Process: 3:4 instead of 1:1, a little taller */
+.fmt.r34{width:50px;height:67px}
+.steps li.on .fmt.r34 s,.steps li.on .fmt.r34::after{animation-delay:.6s}
+
+/* Reviews: a slow moving row you can also drag */
+.quote-row{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:6px 0}
+.quote-grid{display:flex!important;width:max-content;gap:0;cursor:grab;touch-action:pan-y;user-select:none;will-change:transform}
+.quote-grid.grabbing{cursor:grabbing}
+.quote-grid blockquote{flex:none;width:clamp(290px,30vw,420px);margin-right:16px}
+
+/* Contact: narrower box, two-line heading with the yellow line */
+.contact{max-width:1000px}
+.contact h2{font-size:clamp(34px,4.4vw,58px);line-height:1.05}
+.contact h2 .grad-y{display:block}
+.contact h2 .grad-y .sw,.contact h2 .grad-y{color:var(--yellow)}
+
+.ast strong{font-size:clamp(46px,4.3vw,66px);white-space:nowrap}
+.about-grid{grid-template-columns:1fr 1.25fr}
+
+
+/* an odd last wide card sits centred instead of alone on the left */
+@media (min-width:821px){.grid .card:not(.vertical):last-child:nth-child(odd){grid-column:4 / span 6}}
+

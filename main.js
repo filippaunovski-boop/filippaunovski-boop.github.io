@@ -15,6 +15,7 @@ const TABS = [
     V("saas-nexus","Nexus","SaaS Launch Campaign","Dashboard UI, 3D Product Shot, Teaser"),
     V("saas-promo","Calmly","SaaS Product Promo","From chaos to focus in 27 seconds"),
     V("futuri-saas","Futuri","SaaS Explainer Video","3D UI, kinetic type, product story"),
+    V("stocklift-google","StockLift","Google Ad Video","App launch ad for Google campaigns"),
     V("pietra-film","Pietra","Cinematic Launch Video","AI-powered video, refined by hand"),
     V("vertikal","Vertikal RMS","Product Promo","B2B compliance software, explained"),
     V("contentcloud","Content Cloud","Product Teaser","Fast UI walkthrough"),
@@ -28,61 +29,81 @@ const TABS = [
     V("futuribooks","Futuri Books","Launch Ad","Problem to solution with real product screens"),
     V("contentcloud","Content Cloud","Product Teaser","Fast UI walkthrough"),
     V("vertikal","Vertikal RMS","Product Promo","B2B compliance software, explained"),
+    V("eh-campaign","E-House","Campaign Video","Engineering product campaign"),
+    V("stocklift-google","StockLift","Google Ad Video","App launch ad for Google campaigns"),
   ]},
   {key:"aiads", label:"AI ads & UGC", items:[
-    V("uw-ugc-couch","u-wellness","AI UGC ad","Creator-style ad for paid social",true),
-    V("uw-cities","u-wellness","One day, four cities","Fast-cut AI story ad",true),
-    V("uw-office","u-wellness","Nurse at the office","AI UGC, workplace angle",true),
-    V("uw-pov-nurse","u-wellness","POV nurse visits","First-person AI story",true),
-    V("uw-vlog","u-wellness","Blood draw vlog","AI vlog format",true),
-    V("uw-influencer","u-wellness","Creator review","Honest-take format",true),
-    V("uw-glp1","u-wellness","GLP-1 in 25 seconds","AI footage and motion graphics",true),
-    V("uw-menu","u-wellness","The menu","Product promo",true),
+    V("uw-normal","u-wellness","Normal Isn't a Plan","Motion ad",true),
+    V("uw-december","u-wellness","Your December Calendar","Motion ad",true),
+    V("uw-b12","u-wellness","B12 vs Coffee","Motion ad",true),
+    V("uw-169","u-wellness","What $169 Gets You","Offer ad",true),
+    V("uw-nurse-comes","u-wellness","The Nurse Comes to You","Motion ad",true),
+    V("uw-group-chat","u-wellness","Group Chat","Story ad",true),
+    V("uw-myths","u-wellness","IV Myths","Myth-busting ad",true),
+    V("uw-who-cares","u-wellness","Who Takes Care","Motion ad",true),
+    V("uw-glp1q","u-wellness","GLP-1 Questions","FAQ ad",true),
+    V("uw-before-test","u-wellness","Before Your Blood Test","Checklist ad",true),
+    V("uw-ugc-couch","u-wellness","IV From My Couch","AI UGC ad",true),
+    V("uw-influencer","u-wellness","Honest Take","AI creator review",true),
+    V("uw-glp1","u-wellness","GLP-1 in 25 Seconds","AI explainer ad",true),
+    V("uw-cities","u-wellness","One Day, Four Cities","AI story ad",true),
+    V("uw-pov-nurse","u-wellness","POV: Nurse Visits","AI UGC ad",true),
+    V("uw-office","u-wellness","Nurse at the Office","AI UGC ad",true),
+    V("uw-bag","u-wellness","What's in the Bag","AI product ad",true),
+    V("uw-vlog","u-wellness","Blood Draw Vlog","AI vlog ad",true),
+    V("uw-menu","u-wellness","The Menu","Product promo",true),
+    V("uw-start-labs","u-wellness","Start With Labs","Product promo",true),
   ]},
   {key:"social", label:"Social media reels", items:[
+    V("sr-pietra-event","Pietra","Event Edit","Launch event recap",true),
     V("konstanta","Konstanta","Instagram Ad","Photo and motion mix",true),
-    V("insta-ad","Filip","My story","Kinetic type and motion design",true),
-    V("zepter-prostor","Zepter House","Real Estate Ad","Presenter-led office space reel",true),
-    V("zepter-zora","Zepter Zora","Real Estate Ad","Presenter-led property reel",true),
+    V("insta-ad","Filip","My Story","Kinetic type and motion design",true),
+    V("sr-pietra-ig","Pietra","Instagram Ad","Product reel",true),
+    V("stocklift-vertical","StockLift","SaaS App Ad","Vertical cut for social",true),
     V("zepter-palace","Zepter Palace","Real Estate Ad","Property tour with motion data",true),
-    V("pietra-interview","Pietra","Interview edit","For social media",true),
-    V("wemedia-ny","We Media","New Year card","Hand-drawn animation",true),
+    V("zepter-prostor","Zepter House","Real Estate Ad","Presenter-led office space reel",true),
+    V("zepter-re3","Zepter Zora","Real Estate Ad","Presenter-led property reel",true),
+    V("cw-office1","Cushman & Wakefield","Real Estate Ad","Office building reel",true),
+    V("cw-office2","Cushman & Wakefield","Real Estate Ad","Office space for rent",true),
+    V("pietra-interview","Pietra","Interview Edit","For social media",true),
+    V("pietra-roberto","Pietra","Interview Edit","For social media",true),
+    V("pietra-stanko","Pietra","Interview Edit","For social media",true),
+    V("sr-ig3","Filip","Instagram Ad","Kinetic type and motion design",true),
+    V("checkit-totem","CheckIT Labs","Event Totem Video","Digital signage loop",true),
+    V("konstanta-totem","Konstanta","Digital Totem Video","Digital signage loop",true),
   ]},
-  {key:"corporate", label:"Corporate movies", items:[
-    V("mds","MDS","Corporate film","Tech company brand story"),
+  {key:"corporate", label:"Corporate videos", items:[
     V("bcast","BCast","Podcast Intro","Split-screen edit and motion"),
     V("pietra-film","Pietra","Cinematic Launch Video","AI-powered video, refined by hand"),
-    V("pietra-ilija","Dominis Stone","AI product film","Stone surfaces brought to life"),
+    V("dominis-stone","Dominis Stone","AI Product Film","Stone surfaces brought to life"),
+    V("cw-event","Cushman & Wakefield","Event Promo","Real estate conference promo"),
+    V("futuri-nab","Futuri","NAB Show Promo","Trade show film for an AI media platform"),
     V("lp-sarah","Love and Peace","Talking Head Video","Documentary edit"),
   ]},
-  {key:"cartoon", label:"Cartoon", items:[
+  {key:"cartoon", label:"Cartoon videos", items:[
     V("objectspectrum","Object Spectrum","Animated Explainer Video","2D animated product explainer"),
     V("berighteous","BeRighteous","Animated Explainer Video","2D animation, logistics"),
     V("loveandpeace","Rhythm & Truth","Animated Music Video","2D animation"),
-  ]},];
+    V("atlantic-wp","Atlantic.net","Animated Explainer Video","WordPress hosting"),
+    V("atlantic","Atlantic.net","Animated Explainer Video","HIPAA compliant hosting"),
+    V("gruponoa","Grupo Noa International","Animated Explainer Video","2D animation"),
+    V("principal","Principal Computers","Animated Ad","2D character animation"),
+  ]},
+];
 const ALL = Object.fromEntries(TABS.flatMap(t => t.items).map(w => [w.id, w]));
-// Marquee-only labels: type of video, no client
-const TYPE = {"uw-ugc-couch":"AI UGC ad","uw-cities":"AI story ad","uw-office":"AI UGC ad","uw-pov-nurse":"POV ad","uw-vlog":"AI vlog ad",
-  "uw-influencer":"AI creator review","uw-glp1":"Explainer ad","uw-menu":"AI story ad","uw-bag":"Product ad","uw-normal":"Hook ad",
-  "uw-b12":"Comparison ad","uw-myths":"Myth-busting ad","uw-glp1q":"FAQ ad","zepter-prostor":"Real estate campaign","zepter-zora":"Real estate campaign",
-  "zepter-haus":"Real estate campaign","zepter-palace":"Real estate campaign",
-  "konstanta":"Instagram education campaign","wemedia-ny":"Animated greeting card",
-  "pietra-interview":"Interview reel","pietra-roberto":"Interview reel","pietra-stanko":"Interview reel"};
-Object.assign(ALL, {
-  "uw-normal":V("uw-normal","u-wellness","Hook ad","",true), "uw-b12":V("uw-b12","u-wellness","B12 vs coffee","",true),
-  "uw-myths":V("uw-myths","u-wellness","IV myths","",true), "uw-glp1q":V("uw-glp1q","u-wellness","GLP-1 questions","",true),
-  "uw-bag":V("uw-bag","u-wellness","What's in the bag","",true), "pietra-reel3":V("pietra-reel3","Pietra","Same stone, new character","",true),
-  "zepter-haus":V("zepter-haus","Zepter Real Estate","Zepter Haus","",true),
-  "pietra-roberto":V("pietra-roberto","Pietra","Interview cut","",true), "pietra-stanko":V("pietra-stanko","Pietra","Interview cut","",true)});
-const MARQUEE_A = ["uw-ugc-couch","uw-cities","uw-office","uw-pov-nurse","uw-vlog","uw-influencer","uw-glp1","uw-menu","uw-bag"];
-const MARQUEE_B = ["zepter-prostor","uw-myths","pietra-interview","zepter-zora","uw-glp1q","konstanta","pietra-roberto","uw-normal","zepter-palace","wemedia-ny","uw-b12","pietra-stanko"];
-
+// Top reel rows. Row A: AI ads, never two UGC clips side by side (UGC, motion, UGC, motion, motion...).
+// Row B: every social media reel.
+const MARQUEE_A = ["uw-ugc-couch","uw-normal","uw-influencer","uw-december","uw-b12",
+  "uw-cities","uw-169","uw-pov-nurse","uw-nurse-comes","uw-group-chat",
+  "uw-office","uw-myths","uw-vlog","uw-who-cares","uw-glp1q",
+  "uw-bag","uw-before-test","uw-glp1","uw-menu","uw-start-labs"];
+const MARQUEE_B = TABS.find(t => t.key === "social").items.map(w => w.id);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---------- AI marquee ----------
 function fillMarquee(el, ids){
   const html = ids.map(id => { const w = ALL[id];
-    return `<button class="reel-card" data-id="${id}" aria-label="Play ${TYPE[id] || w.title}"><img src="media/${id}.jpg?v=4" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${id}-loop.mp4?v=4"></video><span class="play" aria-hidden="true"></span><span class="lbl">${TYPE[id] || w.title}</span></button>`; }).join("");
+    return `<button class="reel-card" data-id="${id}" aria-label="Play ${w.client}, ${w.title}"><img src="media/${id}.jpg?v=4" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${id}-loop.mp4?v=4"></video><span class="play" aria-hidden="true"></span></button>`; }).join("");
   el.innerHTML = html + html.replace(/aria-label="[^"]*"/g, 'aria-hidden="true" tabindex="-1"');
 }
 const mA = document.getElementById("marqueeA"), mB = document.getElementById("marqueeB");
@@ -91,7 +112,10 @@ document.querySelectorAll(".reel-card").forEach(c => c.addEventListener("click",
 
 // Reel rows: drift slowly on their own, page scroll nudges them a little,
 // and you can grab and drag them (mouse or finger) or swipe sideways on a trackpad.
-const rows = [{el:mA, dir:-1, x:0, v:0, drag:false}, {el:mB, dir:1, x:0, v:0, drag:false}];
+// Reviews run the same way: a second copy makes the loop seamless
+const qT = document.getElementById("quoteTrack");
+qT.innerHTML += qT.innerHTML.replace(/<blockquote>/g, '<blockquote aria-hidden="true">');
+const rows = [{el:mA, dir:-1, x:0, v:0, drag:false}, {el:mB, dir:1, x:0, v:0, drag:false}, {el:qT, dir:-1, x:0, v:0, drag:false, slow:.7}];
 const BASE = 0.022;                       // px per ms when nothing touches them (about 22 px a second)
 let scrollVel = 0, lastY = scrollY, lastT = performance.now();
 rows.forEach(r => {
@@ -124,7 +148,7 @@ function ticker(t){
   const nudge = Math.max(-0.12, Math.min(0.12, scrollVel * 0.05)); // gentle, never wild
   rows.forEach(r => {
     if (!r.drag) {
-      const auto = reduceMotion ? 0 : (BASE * (r.hover ? 0.3 : 1) + Math.abs(nudge)) * (nudge < -0.02 ? -1 : 1);
+      const auto = reduceMotion ? 0 : (BASE * (r.slow || 1) * (r.hover ? 0.3 : 1) + Math.abs(nudge)) * (nudge < -0.02 ? -1 : 1);
       r.x += r.dir * auto * dt + r.v * dt;           // keep the throw momentum after a drag
       r.v *= Math.pow(0.94, dt / 16);                // momentum fades out
     }
@@ -220,9 +244,11 @@ function frame(){
 requestAnimationFrame(frame);
 const seek = e => { const r = timeline.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (e.clientX - r.left - 16) / (r.width - 32))); reelVideo.currentTime = p * (reelVideo.duration || 0); };
 let drag = false;
-timeline.addEventListener("pointerdown", e => { drag = true; timeline.setPointerCapture(e.pointerId); seek(e); });
+// On a phone a touch only seeks on tap; the finger stays free to scroll the page past the reel
+timeline.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; drag = true; timeline.setPointerCapture(e.pointerId); seek(e); });
+timeline.addEventListener("click", e => { if (!drag) seek(e); });
 timeline.addEventListener("pointermove", e => { if (drag) seek(e); });
-timeline.addEventListener("pointerup", () => drag = false);
+timeline.addEventListener("pointerup", () => setTimeout(() => drag = false, 0));
 timeline.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") reelVideo.currentTime += 2;
   if (e.key === "ArrowLeft") reelVideo.currentTime -= 2;
@@ -260,7 +286,7 @@ soundBtn.addEventListener("click", () => {
 
 // ---------- Logos ----------
 const lt = document.getElementById("logoTrack");
-const logos = Array.from({length:30}, (_, i) => `<img src="${i+1}.png" alt="" loading="lazy">`).join("");
+const logos = Array.from({length:30}, (_, i) => `<img src="${i+1}.png" alt="" loading="eager" decoding="async">`).join("");
 lt.innerHTML = logos + logos;
 
 // ---------- Count-up stats ----------
@@ -270,7 +296,7 @@ const sio = new IntersectionObserver(es => es.forEach(e => {
   if (reduceMotion) { el.textContent = to.toFixed(dec) + suf; return; }
   const t0 = performance.now(), dur = 1400;
   const step = t => { const p = Math.min(1, (t - t0) / dur), e2 = 1 - Math.pow(1 - p, 3);
-    el.textContent = (to * e2).toFixed(dec) + suf; if (p < 1) requestAnimationFrame(step); };
+    el.textContent = (dec ? (to * e2).toFixed(dec) : Math.round(to * e2).toLocaleString("en-US")) + suf; if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }), {threshold:.5});
 document.querySelectorAll("[data-count]").forEach(el => sio.observe(el));
@@ -294,7 +320,7 @@ document.querySelectorAll("section h2").forEach(h => {
   wrap(h); h.classList.add("split");
 });
 // Everything else: fade, lift and un-blur, staggered within each group
-const groups = [".clients", ".stats > div", ".eyebrow", ".section-intro .sub", ".tabs", ".tile", ".process li", ".quote-grid blockquote", ".faq-list details", ".contact form", ".contact .sub", "footer"];
+const groups = [".clients", ".stats > div", ".eyebrow", ".section-intro .sub", ".tabs", ".tile", ".process li", ".faq-list details", ".contact form", ".contact .sub", "footer"];
 const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), {threshold:.12, rootMargin:"0px 0px -6% 0px"});
 groups.forEach(sel => document.querySelectorAll(sel).forEach((el, k) => {
   el.classList.add("reveal"); el.style.transitionDelay = (k % 4) * 0.09 + "s"; rio.observe(el);
@@ -338,7 +364,7 @@ addEventListener("pointermove", e => {
 
 // Smooth inertial scroll (Lenis), the Framer feel
 if (!reduceMotion && window.Lenis) {
-  const lenis = new Lenis({lerp:0.12, wheelMultiplier:1, smoothWheel:true});
+  const lenis = window.lenis = new Lenis({lerp:0.12, wheelMultiplier:1, smoothWheel:true});
   (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
     const id = a.getAttribute("href"); if (id.length < 2) { e.preventDefault(); lenis.scrollTo(0); return; }

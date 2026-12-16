@@ -55,24 +55,23 @@ const TABS = [
     V("uw-start-labs","u-wellness","Start With Labs","Product promo",true),
   ]},
   {key:"social", label:"Social media reels", items:[
-    V("sr-pietra-event","Pietra","Event Edit","Launch event recap",true),
-    V("konstanta","Konstanta","Instagram Ad","Photo and motion mix",true),
     V("insta-ad","Filip","My Story","Kinetic type and motion design",true),
+    V("konstanta","Konstanta","Instagram Ad","Photo and motion mix",true),
     V("sr-pietra-ig","Pietra","Instagram Ad","Product reel",true),
-    V("stocklift-vertical","StockLift","SaaS App Ad","Vertical cut for social",true),
-    V("zepter-palace","Zepter Palace","Real Estate Ad","Property tour with motion data",true),
-    V("zepter-prostor","Zepter House","Real Estate Ad","Presenter-led office space reel",true),
-    V("zepter-re3","Zepter Zora","Real Estate Ad","Presenter-led property reel",true),
-    V("cw-office1","Cushman & Wakefield","Real Estate Ad","Office building reel",true),
-    V("cw-office2","Cushman & Wakefield","Real Estate Ad","Office space for rent",true),
-    V("pietra-interview","Pietra","Interview Edit","For social media",true),
-    V("pietra-roberto","Pietra","Interview Edit","For social media",true),
-    V("pietra-stanko","Pietra","Interview Edit","For social media",true),
     V("sr-ig3","Filip","Instagram Ad","Kinetic type and motion design",true),
+    V("stocklift-vertical","StockLift","SaaS App Ad","Vertical cut for social",true),
+    V("pietra-interview","Pietra","Interview Edit","For social media",true),
+    V("zepter-palace","Zepter Palace","Real Estate Ad","Property tour with motion data",true),
+    V("sr-pietra-event","Pietra","Event Edit","Launch event recap",true),
+    V("cw-office1","Cushman & Wakefield","Real Estate Ad","Office building reel",true),
+    V("pietra-roberto","Pietra","Interview Edit","For social media",true),
+    V("zepter-prostor","Zepter House","Real Estate Ad","Presenter-led office space reel",true),
     V("checkit-totem","CheckIT Labs","Event Totem Video","Digital signage loop",true),
+    V("pietra-stanko","Pietra","Interview Edit","For social media",true),
+    V("cw-office2","Cushman & Wakefield","Real Estate Ad","Office space for rent",true),
     V("konstanta-totem","Konstanta","Digital Totem Video","Digital signage loop",true),
-  ]},
-  {key:"corporate", label:"Corporate videos", items:[
+    V("zepter-re3","Zepter Zora","Real Estate Ad","Presenter-led property reel",true),
+  ]},  {key:"corporate", label:"Corporate videos", items:[
     V("bcast","BCast","Podcast Intro","Split-screen edit and motion"),
     V("pietra-film","Pietra","Cinematic Launch Video","AI-powered video, refined by hand"),
     V("dominis-stone","Dominis Stone","AI Product Film","Stone surfaces brought to life"),
@@ -93,10 +92,8 @@ const TABS = [
 const ALL = Object.fromEntries(TABS.flatMap(t => t.items).map(w => [w.id, w]));
 // Top reel rows. Row A: AI ads, never two UGC clips side by side (UGC, motion, UGC, motion, motion...).
 // Row B: every social media reel.
-const MARQUEE_A = ["uw-ugc-couch","uw-normal","uw-influencer","uw-december","uw-b12",
-  "uw-cities","uw-169","uw-pov-nurse","uw-nurse-comes","uw-group-chat",
-  "uw-office","uw-myths","uw-vlog","uw-who-cares","uw-glp1q",
-  "uw-bag","uw-before-test","uw-glp1","uw-menu","uw-start-labs"];
+const MARQUEE_A = ["uw-ugc-couch","uw-influencer","uw-menu","uw-cities","uw-b12","uw-pov-nurse","uw-normal","uw-office",
+  "uw-start-labs","uw-vlog","uw-169","uw-bag","uw-myths","uw-glp1","uw-december"];
 const MARQUEE_B = TABS.find(t => t.key === "social").items.map(w => w.id);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 

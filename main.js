@@ -98,7 +98,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // ---------- AI marquee ----------
 function fillMarquee(el, ids){
   const html = ids.map(id => { const w = ALL[id];
-    return `<button class="reel-card" data-id="${id}" aria-label="Play ${w.client}, ${w.title}"><img src="media/${id}.webp?v=5" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${id}-loop.mp4?v=4"></video><span class="play" aria-hidden="true"></span></button>`; }).join("");
+    return `<button class="reel-card" data-id="${id}" aria-label="Play ${w.client}, ${w.title}"><img src="media/${id}.webp?v=6" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${id}-loop.mp4?v=5"></video><span class="play" aria-hidden="true"></span></button>`; }).join("");
   el.innerHTML = html + html.replace(/aria-label="[^"]*"/g, 'aria-hidden="true" tabindex="-1"');
 }
 const mA = document.getElementById("marqueeA"), mB = document.getElementById("marqueeB");
@@ -110,7 +110,7 @@ document.querySelectorAll(".reel-card").forEach(c => c.addEventListener("click",
 // Reviews run the same way: a second copy makes the loop seamless
 const qT = document.getElementById("quoteTrack");
 qT.innerHTML += qT.innerHTML.replace(/<blockquote>/g, '<blockquote aria-hidden="true">');
-const rows = [{el:mA, dir:-1, x:0, v:0, drag:false}, {el:mB, dir:1, x:0, v:0, drag:false}, {el:qT, dir:-1, x:0, v:0, drag:false, slow:.7}];
+const rows = [{el:mA, dir:-1, x:0, v:0, drag:false}, {el:mB, dir:1, x:0, v:0, drag:false}, {el:qT, dir:-1, x:0, v:0, drag:false, slow:1.7}];
 const BASE = 0.022;                       // px per ms when nothing touches them (about 22 px a second)
 let scrollVel = 0, lastY = scrollY, lastT = performance.now();
 rows.forEach(r => {
@@ -175,7 +175,7 @@ function render(key){
     b.className = "card" + (w.v ? " vertical" : "");
     b.style.animationDelay = (i * 0.05) + "s";
     b.setAttribute("aria-label", `Play ${w.client}, ${w.title}`);
-    b.innerHTML = `<div class="media"><img src="media/${w.id}.webp?v=5" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${w.id}-loop.mp4?v=4"></video></div>
+    b.innerHTML = `<div class="media"><img src="media/${w.id}.webp?v=6" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${w.id}-loop.mp4?v=5"></video></div>
       <div class="meta"><div class="ttl"><strong>${w.client}</strong><span class="typ">${w.title}</span></div><p class="note">${w.result || w.note}</p></div>`;
     const vid = b.querySelector("video");
     if (!reduceMotion) {

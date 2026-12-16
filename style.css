@@ -786,3 +786,38 @@ footer p{max-width:70ch;line-height:1.6}
 
 .ab-promise b em{white-space:nowrap}
 
+
+/* Header, contact box and footer line up with the section edges */
+.top{max-width:calc(var(--maxw) - 2*var(--pad))}
+.contact{max-width:calc(var(--maxw) - 2*var(--pad))!important;width:calc(100% - 2*var(--pad))}
+footer{max-width:calc(var(--maxw) - 2*var(--pad));width:calc(100% - 2*var(--pad));padding-left:0;padding-right:0}
+
+/* Selected work tabs: on desktop one row under the heading, a bit larger */
+@media (min-width:1001px){
+  .work .section-intro.split{flex-direction:column;align-items:flex-start;gap:28px}
+  .tabs{grid-template-columns:repeat(6,auto)!important;width:max-content}
+  .tabs button{font-size:15.5px;padding:11px 20px}
+}
+
+/* Reviews: modern cards, soft fade at the edges so nothing looks cut, faster run */
+.quote-row{position:relative;max-width:none!important;margin:0 calc(-1*var(--pad));padding:8px 0 4px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.quote-grid blockquote{width:clamp(300px,28vw,380px)!important;margin-right:18px;padding:26px 26px 24px;border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);gap:14px}
+.quote-grid blockquote::after{content:"\201C";position:absolute;right:22px;top:6px;font-family:"Inter Tight",serif;font-size:84px;line-height:1;color:rgba(255,209,21,.18);pointer-events:none}
+.quote-grid blockquote p{font-size:17px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.quote-grid cite{display:flex;align-items:center;gap:12px}
+.quote-grid cite::before{content:attr(data-i);flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#0a0a0a;background:linear-gradient(160deg,#FFE680,#FFD115)}
+.quote-grid cite b{margin-bottom:2px}
+.quote-hint{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:18px;color:#7c7c82;font-size:13px}
+.quote-hint i{width:36px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--yellow));animation:qh 1.8s ease-in-out infinite}
+.quote-hint i:last-child{transform:scaleX(-1)}
+@keyframes qh{0%,100%{opacity:.35}50%{opacity:1}}
+@media (max-width:640px){.quote-grid blockquote{width:78vw!important;padding:22px 20px}.quote-grid blockquote p{font-size:16px}}
+
+footer{box-sizing:border-box;max-width:calc(var(--maxw) - 2*var(--pad))!important;width:calc(100% - 2*var(--pad))!important;padding-left:0!important;padding-right:0!important;margin-left:auto!important;margin-right:auto!important}
+
+
+.quote-grid blockquote p{display:block;-webkit-line-clamp:unset;overflow:visible}
+.quote-grid blockquote::after{content:none}
+

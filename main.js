@@ -19,7 +19,6 @@ const TABS = [
     V("pietra-film","Pietra","Cinematic Launch Video","AI-powered video, refined by hand"),
     V("vertikal","Vertikal RMS","Product Promo","B2B compliance software, explained"),
     V("contentcloud","Content Cloud","Product Teaser","Fast UI walkthrough"),
-    V("bcast","BCast","Podcast Intro","Split-screen edit and motion"),
     V("futuribooks","Futuri Books","Launch Ad","Problem to solution with real product screens"),
   ]},
   {key:"saas", label:"SaaS explainer", items:[

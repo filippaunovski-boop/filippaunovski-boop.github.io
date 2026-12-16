@@ -21,11 +21,13 @@ const TABS = [
     V("bcast","BCast","Podcast Intro","Split-screen edit and motion"),
     V("futuribooks","Futuri Books","Launch Ad","Problem to solution with real product screens"),
   ]},
-  {key:"aifilms", label:"AI films", items:[
-    V("pietra-ilija","Dominis Stone","AI product film","Stone surfaces brought to life"),
-    V("pietra-vitium","Pietra Vitium","AI event loop","Launch-night screen loop"),
-    V("pietra-wings","Pietra","AI hero shot","One continuous AI-powered camera move"),
-    V("lp-ocean","Love and Peace","Ocean plastic","Impact film with data and story"),
+  {key:"saas", label:"SaaS explainer", items:[
+    V("saas-nexus","Nexus","SaaS Launch Campaign","Dashboard UI, 3D Product Shot, Teaser"),
+    V("saas-promo","Calmly","SaaS Product Promo","From chaos to focus in 27 seconds"),
+    V("futuri-saas","Futuri","SaaS Explainer Video","3D UI, kinetic type, product story"),
+    V("futuribooks","Futuri Books","Launch Ad","Problem to solution with real product screens"),
+    V("contentcloud","Content Cloud","Product Teaser","Fast UI walkthrough"),
+    V("vertikal","Vertikal RMS","Product Promo","B2B compliance software, explained"),
   ]},
   {key:"aiads", label:"AI ads & UGC", items:[
     V("uw-ugc-couch","u-wellness","AI UGC ad","Creator-style ad for paid social",true),
@@ -37,24 +39,27 @@ const TABS = [
     V("uw-glp1","u-wellness","GLP-1 in 25 seconds","AI footage and motion graphics",true),
     V("uw-menu","u-wellness","The menu","Product promo",true),
   ]},
-  {key:"social", label:"Social reels", items:[
-    V("zepter-prostor","Zepter Real Estate","Real estate campaign","Presenter-led office space reel",true),
-    V("zepter-zora","Zepter Real Estate","Palata Zora","Presenter-led property reel",true),
-    V("zepter-palace","Zepter Real Estate","Zepter Palace","Property tour with motion data",true),
-    V("konstanta","Konstanta","Instagram education campaign","Photo and motion mix",true),
+  {key:"social", label:"Social media reels", items:[
+    V("konstanta","Konstanta","Instagram Ad","Photo and motion mix",true),
+    V("insta-ad","Filip","My story","Kinetic type and motion design",true),
+    V("zepter-prostor","Zepter House","Real Estate Ad","Presenter-led office space reel",true),
+    V("zepter-zora","Zepter Zora","Real Estate Ad","Presenter-led property reel",true),
+    V("zepter-palace","Zepter Palace","Real Estate Ad","Property tour with motion data",true),
+    V("pietra-interview","Pietra","Interview edit","For social media",true),
     V("wemedia-ny","We Media","New Year card","Hand-drawn animation",true),
-    V("insta-ad","Filip","Motion reel","Kinetic type and motion design",true),
-    V("pietra-interview","Pietra","Interview cut","Founder interview for social",true),
   ]},
-  {key:"brand", label:"Brand & animation", items:[
+  {key:"corporate", label:"Corporate movies", items:[
     V("mds","MDS","Corporate film","Tech company brand story"),
-    V("objectspectrum","Object Spectrum","Prism explainer","2D animated product explainer"),
-    V("berighteous","BeRighteous","Animated brand story","2D animation, logistics"),
-    V("loveandpeace","Love and Peace","Impact film","Nonprofit story edit"),
-    V("lp-sarah","Love and Peace","Sarah's story","Documentary edit"),
-    V("talkinghead","YouTube","Talking head edit","Long-form edit with b-roll"),
+    V("bcast","BCast","Podcast Intro","Split-screen edit and motion"),
+    V("pietra-film","Pietra","Cinematic Launch Video","AI-powered video, refined by hand"),
+    V("pietra-ilija","Dominis Stone","AI product film","Stone surfaces brought to life"),
+    V("lp-sarah","Love and Peace","Talking Head Video","Documentary edit"),
   ]},
-];
+  {key:"cartoon", label:"Cartoon", items:[
+    V("objectspectrum","Object Spectrum","Animated Explainer Video","2D animated product explainer"),
+    V("berighteous","BeRighteous","Animated Explainer Video","2D animation, logistics"),
+    V("loveandpeace","Rhythm & Truth","Animated Music Video","2D animation"),
+  ]},];
 const ALL = Object.fromEntries(TABS.flatMap(t => t.items).map(w => [w.id, w]));
 // Marquee-only labels: type of video, no client
 const TYPE = {"uw-ugc-couch":"AI UGC ad","uw-cities":"AI story ad","uw-office":"AI UGC ad","uw-pov-nurse":"POV ad","uw-vlog":"AI vlog ad",

@@ -87,6 +87,10 @@ const TABS = [
     V("principal","Principal Computers","Animated Ad","2D character animation"),
   ]},
 ];
+// Hidden for now. To show a client again, remove its name from this list.
+const HIDDEN = ["u-wellness"];
+TABS.forEach(t => t.items = t.items.filter(w => !HIDDEN.includes(w.client)));
+for (let i = TABS.length - 1; i >= 0; i--) if (!TABS[i].items.length) TABS.splice(i, 1);
 const ALL = Object.fromEntries(TABS.flatMap(t => t.items).map(w => [w.id, w]));
 // Top reel rows. Row A: AI ads, never two UGC clips side by side (UGC, motion, UGC, motion, motion...).
 // Row B: every social media reel.
@@ -102,7 +106,9 @@ function fillMarquee(el, ids){
   el.innerHTML = html + html.replace(/aria-label="[^"]*"/g, 'aria-hidden="true" tabindex="-1"');
 }
 const mA = document.getElementById("marqueeA"), mB = document.getElementById("marqueeB");
-fillMarquee(mA, MARQUEE_A); fillMarquee(mB, MARQUEE_B);
+const shownA = MARQUEE_A.filter(id => ALL[id]);
+if (shownA.length) fillMarquee(mA, shownA); else mA.remove();
+fillMarquee(mB, MARQUEE_B);
 document.querySelectorAll(".reel-card").forEach(c => c.addEventListener("click", () => openPlayer(ALL[c.dataset.id])));
 
 // Reel rows: drift slowly on their own, page scroll nudges them a little,
@@ -110,7 +116,7 @@ document.querySelectorAll(".reel-card").forEach(c => c.addEventListener("click",
 // Reviews run the same way: a second copy makes the loop seamless
 const qT = document.getElementById("quoteTrack");
 qT.innerHTML += qT.innerHTML.replace(/<blockquote>/g, '<blockquote aria-hidden="true">');
-const rows = [{el:mA, dir:-1, x:0, v:0, drag:false}, {el:mB, dir:1, x:0, v:0, drag:false}, {el:qT, dir:-1, x:0, v:0, drag:false, slow:1.7}];
+const rows = [{el:mA, dir:-1, x:0, v:0, drag:false}, {el:mB, dir:1, x:0, v:0, drag:false}, {el:qT, dir:-1, x:0, v:0, drag:false, slow:1.7}].filter(r => r.el.isConnected);
 const BASE = 0.022;                       // px per ms when nothing touches them (about 22 px a second)
 let scrollVel = 0, lastY = scrollY, lastT = performance.now();
 rows.forEach(r => {
@@ -153,7 +159,7 @@ function ticker(t){
   });
   requestAnimationFrame(ticker);
 }
-rows[1].x = -mB.scrollWidth / 4; requestAnimationFrame(ticker);
+rows.find(r => r.el === mB).x = -mB.scrollWidth / 4; requestAnimationFrame(ticker);
 
 if (!reduceMotion) {
   // play only the reel cards that are actually on screen (keeps scrolling smooth)

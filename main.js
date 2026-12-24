@@ -88,7 +88,7 @@ const TABS = [
   ]},
 ];
 // Hidden for now. To show a client again, remove its name from this list.
-const HIDDEN = ["u-wellness"];
+const HIDDEN = [];
 TABS.forEach(t => t.items = t.items.filter(w => !HIDDEN.includes(w.client)));
 for (let i = TABS.length - 1; i >= 0; i--) if (!TABS[i].items.length) TABS.splice(i, 1);
 const ALL = Object.fromEntries(TABS.flatMap(t => t.items).map(w => [w.id, w]));
